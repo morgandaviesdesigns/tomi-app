@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A recipe for you · Tomi</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="A recipe for you">
+<meta property="og:description" content="Everything you need and how to make it, from Tomi.">
+<meta property="og:image" content="https://morgandaviesdesigns.github.io/tomi-app/r/card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Tomi"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon-512.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="modak.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Modak; src: url(modak.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Mono"; font-weight: 400; src: url(dm400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Mono"; font-weight: 500; src: url(dm500.woff2) format("woff2"); font-display: swap; }
+:root { --b: #1F45FF; --ink: #14182B; --soft: #3A4FB8; --pale: #E9EDFF; --sun: #FFD45C; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.55 "DM Mono", ui-monospace, Menlo, monospace; }
+main { max-width: 620px; margin: 0 auto; padding: 18px 20px calc(150px + env(safe-area-inset-bottom)); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--b); }
+.logo { font: 400 36px/1 Modak, sans-serif; }
+.from { font-size: 13px; color: var(--soft); text-align: right; }
+.hero { margin: 18px 0 0; border: 2px solid var(--b); border-radius: 24px; background: var(--sun); color: var(--b); padding: 20px 18px 18px; box-shadow: 0 5px 0 var(--b); }
+h1 { margin: 0; font: 400 clamp(34px, 10.5vw, 50px)/1 Modak, sans-serif; text-wrap: balance; overflow-wrap: anywhere; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.facts li { border: 2px solid var(--b); border-radius: 999px; background: #fff; padding: 4px 12px; font-weight: 500; font-size: 13.5px; }
+.say { margin: 20px 0 0; text-wrap: pretty; }
+h2 { margin: 30px 0 10px; font: 400 27px/1 Modak, sans-serif; color: var(--b); }
+.need { margin: 0; padding: 0; list-style: none; border: 2px solid var(--b); border-radius: 20px; overflow: hidden; }
+.need li + li { border-top: 1.5px solid var(--pale); }
+.need label { display: flex; align-items: center; gap: 12px; padding: 11px 14px; min-height: 46px; cursor: pointer; }
+.need input { appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: 2px solid var(--b); border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.need input:checked { background: var(--b); }
+.need input:checked::after { content: ""; width: 9px; height: 5px; margin-top: -2px; border: solid #fff; border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.need .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.need .q { flex: none; max-width: 46%; text-align: right; font-weight: 500; color: var(--b); }
+.need input:checked ~ span { text-decoration: line-through; opacity: .5; }
+.also { margin: 10px 2px 0; font-size: 14px; color: var(--soft); text-wrap: pretty; }
+.how { margin: 0; padding: 0; list-style: none; display: grid; gap: 20px; }
+.how li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+.how .n { width: 34px; height: 34px; border: 2px solid var(--b); border-radius: 50%; display: grid; place-items: center; font-weight: 500; color: var(--b); font-size: 15px; }
+.how b { display: block; font-weight: 500; color: var(--b); margin: 4px 0 2px; }
+.how p { margin: 4px 0 0; text-wrap: pretty; overflow-wrap: anywhere; }
+.how .tip { margin-top: 8px; background: var(--pale); border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+.note { margin: 34px 0 0; font-size: 13px; color: var(--soft); text-wrap: pretty; }
+.note a { color: var(--b); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 2px solid var(--b); padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); }
+.bar div { max-width: 580px; margin: 0 auto; display: flex; gap: 10px; }
+.btn { flex: 1; min-height: 52px; display: flex; align-items: center; justify-content: center; text-align: center; border: 2px solid var(--b); border-radius: 18px; background: #fff; color: var(--b); font: 500 15.5px/1.2 "DM Mono", monospace; text-decoration: none; padding: 6px 12px; cursor: pointer; }
+.btn.go { background: var(--sun); box-shadow: 0 4px 0 var(--b); }
+.btn.go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--b); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--b); outline-offset: 2px; }
+.msg { min-height: 62vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; color: var(--b); }
+.msg img { width: 132px; height: 132px; }
+.msg strong { font: 400 32px/1.05 Modak, sans-serif; text-wrap: balance; }
+.msg p { margin: 0; max-width: 32ch; color: var(--ink); text-wrap: pretty; }
+.msg .btn { flex: none; padding: 6px 24px; }
+.dots { display: flex; gap: 7px; } .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--b); animation: d 1.1s ease-in-out infinite; } .dots i:nth-child(2) { animation-delay: .18s; } .dots i:nth-child(3) { animation-delay: .36s; }
+@keyframes d { 0%, 60%, 100% { transform: none; opacity: .35; } 30% { transform: translateY(-7px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none; } }
+@media print { .bar, .from { display: none; } main { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <header><span class="logo">tomi</span><span class="from">a recipe for you</span></header>
+  <section class="msg" id="msg" role="status"><div class="dots" aria-label="Getting the recipe"><i></i><i></i><i></i></div></section>
+  <article id="page" hidden>
+    <div class="hero"><h1 id="n"></h1><ul class="facts" id="facts"></ul></div>
+    <p class="say" id="d" hidden></p>
+    <h2>what you need</h2><ul class="need" id="ing"></ul><p class="also" id="ex" hidden></p>
+    <h2>how to make it</h2><ol class="how" id="steps"></ol>
+    <p class="note">If anyone eating has an allergy, check the recipe and the labels yourself. <a href="../privacy.html">Privacy</a></p>
+  </article>
+</main>
+<div class="bar" id="bar" hidden><div><a class="btn go" id="open" hidden>Open in Tomi</a><a class="btn" id="get" hidden>Get Tomi free</a></div></div>
+<noscript><p style="padding:0 20px">This page needs JavaScript to show the recipe.</p></noscript>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://volnsjapsdmxvffgltuu.supabase.co/rest/v1/rpc/shared_recipe', KEY = 'sb_publishable_qKW6IO89rFyYDBf5fzcxAQ_elUWAyQa';
+  var $ = function (i) { return document.getElementById(i); }, el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  var str = function (x, n) { return typeof x === 'string' ? x.slice(0, n || 400) : typeof x === 'number' ? String(x) : ''; };
+  var code = (location.search.replace(/^\?(c=)?/, '') || location.hash.replace(/^#/, '')).split('&')[0].toLowerCase();
+  // everything from the recipe goes in as plain words, never as code
+  function say(head, line, again) {
+    var m = $('msg'); m.textContent = ''; var i = el('img'); i.src = '../icon-512.png'; i.alt = ''; i.style.borderRadius = '28px';
+    m.append(i, el('strong', '', head), el('p', '', line)); if (again) { var b = el('button', 'btn go', 'Try again'); b.type = 'button'; b.onclick = load; m.append(b); }
+  }
+  function show(R, url) {
+    var list = function (x) { return Array.isArray(x) ? x : []; }, n = str(R.n, 120), sv = +R.sv || 0;
+    $('n').textContent = n; document.title = n + ' · Tomi';
+    [R.mins ? str(R.mins, 6) + ' min' : '', str(R.wait, 40) ? 'plus ' + str(R.wait, 40) : '', str(R.sl, 20) ? (/piece/.test(R.sl) ? 'makes ' : 'for ') + str(R.sl, 20) : sv ? 'for ' + sv : '', str(R.diff, 12), str(R.cu, 24)].filter(Boolean).forEach(function (t) { $('facts').append(el('li', '', t)); });
+    if (str(R.d)) { $('d').textContent = str(R.d); $('d').hidden = false; }
+    list(R.ing).slice(0, 60).forEach(function (x) { var li = el('li'), l = el('label'), c = el('input'); c.type = 'checkbox'; l.append(c, el('span', 'nm', str(x && x[0], 120))); if (x && str(x[1])) l.append(el('span', 'q', str(x[1], 60))); li.append(l); $('ing').append(li); });
+    if (str(R.ex)) { $('ex').textContent = 'From the cupboard: ' + str(R.ex, 600); $('ex').hidden = false; }
+    list(R.steps).slice(0, 40).forEach(function (s, i) { var li = el('li'), d = el('div'); if (str(s && s[0])) d.append(el('b', '', str(s[0], 120))); d.append(el('p', '', str(s && s[1], 1500))); if (str(s && s[2])) d.append(el('p', 'tip', str(s[2], 500))); li.append(el('span', 'n', i + 1), d); $('steps').append(li); });
+    var phone = /iPhone|iPod/.test(navigator.userAgent), get = /^https:\/\/(testflight|apps)\.apple\.com\//.test(url || '') ? url : '';
+    if (phone) { $('open').href = 'tomiapp://recipe?c=' + code; $('open').hidden = false; }
+    if (get) { $('get').href = get; $('get').hidden = false; }
+    $('bar').hidden = !(phone || get); $('msg').hidden = true; $('page').hidden = false;
+  }
+  function load() {
+    var m = $('msg'); m.textContent = ''; var d = el('div', 'dots'); d.setAttribute('aria-label', 'Getting the recipe'); d.append(el('i'), el('i'), el('i')); m.append(d);
+    if (!/^[a-z2-9]{10}$/.test(code)) return say("That link isn't right", 'It may have been cut short. Ask your friend to send it again.');
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 12000);
+    fetch(API, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }), signal: stop.signal })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { clearTimeout(t); if (!j || !j.recipe || !j.recipe.n) return say("This recipe's gone", "It isn't here any more. Ask whoever sent it to send it again."); show(j.recipe, j.url); })
+      .catch(function () { clearTimeout(t); say("Couldn't get the recipe", 'Check your signal and try again.', true); });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
